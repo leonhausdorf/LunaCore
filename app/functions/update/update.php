@@ -8,7 +8,6 @@
  */
 
 $setup = new Setup();
-$update = new Updater();
 
 if(!$setup->isSetup()) {
     header('Location: /setup/');
@@ -18,9 +17,5 @@ if(!$setup->isLoggedIn()) {
     header('Location: /setup/login/');
     die();
 }
-
-$update->createBackup();
-$update->installFiles();
-$update->updateVersion();
 
 header('Location: ' . $_SERVER['HTTP_REFERER']);

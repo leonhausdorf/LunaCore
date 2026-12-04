@@ -34,7 +34,6 @@ class Engine {
 
         $this->core = new LunaCore();
         $this->core->loadEssentials();
-        $this->core->checkForUpdates();
         $this->settings = json_decode(file_get_contents('app/storage/settings.json'), true);
 
         $route = new Routes();

@@ -34,9 +34,8 @@ A small URL routing engine for PHP. Every request goes through one entry point, 
    git clone https://github.com/leonhausdorf/LunaCore.git
    ```
 
-2. Read the [security notice](#security-notice) and turn the updater off.
-3. Open `/setup/` in the browser and choose the admin credentials.
-4. Sign in at `/setup/login/` and manage the routes from the dashboard.
+2. Open `/setup/` in the browser and choose the admin credentials.
+3. Sign in at `/setup/login/` and manage the routes from the dashboard.
 
 ## Routing
 
@@ -83,7 +82,7 @@ After that the class can be used in every view. `examples/Database.php` is a sma
 | Path | Purpose |
 | --- | --- |
 | `index.php`, `Engine.php` | Entry point and the route matching |
-| `app/modules/core/` | Routes, setup login, activity log, updater |
+| `app/modules/core/` | Routes, setup login, activity log, the disabled updater |
 | `app/modules/examples/` | Example module |
 | `app/modules/lib/` | Bundled libraries: Smarty and Spyc |
 | `app/functions/` | Form handlers of the setup panel |
@@ -93,14 +92,9 @@ After that the class can be used in every view. `examples/Database.php` is a sma
 
 ## Security notice
 
-On every request LunaCore asks `api.lunacore.eu` for updates and can install files it receives from there. The project no longer runs that host. Before you run LunaCore anywhere, remove the `checkForUpdates()` call in `Engine.php`:
-
-```php
-$this->core->loadEssentials();
-$this->core->checkForUpdates(); // remove this line
-```
-
 LunaCore has had no security review and receives no fixes. Treat it as a study project, not as a base for production sites.
+
+The built-in updater is switched off. It used to ask `api.lunacore.eu` for updates on every request and could install files from there, and the project no longer runs that host. The `Updater` class is still in the code but nothing calls its network methods. If you run a copy from before this change, remove the `checkForUpdates()` call in `Engine.php`.
 
 ## License
 

@@ -17,7 +17,7 @@ if(!$setup->isLoggedIn())
 $tpl->assign('ACTIVITY', $activity->getLastActivities(7));
 $tpl->assign('COUNTROUTES', $routes->countRoutes());
 $tpl->assign('COUNTACTIVITY', $activity->countActivities());
-$tpl->assign('WANTUPDATE', $update->isNewVersionAvailable());
-$tpl->assign('UPDATEVERSION', $update->getRemoteVersion());
+$tpl->assign('WANTUPDATE', false);
+$tpl->assign('UPDATEVERSION', $update->getCurrentVersion());
 
 $tpl->display('setup/overview.tpl');
